@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Maxime Font-Y-Radua, étudiant en BTS SIO SLAM : projets web, compétences et parcours.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Maxime Font-Y-Radua — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+  <style>
+/* ===== Identité visuelle ===== */
+:root { color-scheme: dark; --bg:#0a0a0a; --surface:#141414; --surface-2:#1a1a1a; --border:#292929; --text:#f5f5f5; --muted:#a1a1aa; --accent:#83a2ff; --radius:18px; --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif; }
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:110px; }
+body { margin:0; background:var(--bg); color:var(--text); font:400 15px/1.7 var(--sans); -webkit-font-smoothing:antialiased; }
+::selection { background:var(--accent); color:#0a0a0a; }
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+h1,h2,h3,p { margin:0; }
+img { max-width:100%; display:block; }
+.container { width:min(1080px, calc(100% - 64px)); margin-inline:auto; }
+section { padding:92px 0; }
+.section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:36px; }
+.eyebrow { color:var(--accent); font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:12px; }
+h2 { font:400 clamp(36px,5vw,54px)/1.12 var(--serif); letter-spacing:-.035em; }
+h2 em { font-weight:400; }
+.section-desc { color:var(--muted); max-width:340px; font-size:14px; }
+.muted { color:var(--muted); }
+.skip { position:fixed; z-index:100; top:12px; left:12px; padding:10px 16px; background:white; color:black; transform:translateY(-150%); }
+.skip:focus { transform:none; }
+/* ===== Navigation ===== */
+.nav-wrap { position:sticky; top:16px; z-index:20; padding-top:16px; pointer-events:none; }
+.nav { pointer-events:auto; display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:64px; padding:10px 12px 10px 24px; border:1px solid var(--border); border-radius:50px; background:rgba(17,17,17,.88); backdrop-filter:blur(18px); box-shadow:0 12px 40px #0005; }
+.logo { font:500 19px var(--serif); letter-spacing:-.04em; }
+.logo span,.accent { color:var(--accent); }
+.nav-links { display:flex; align-items:center; gap:30px; list-style:none; margin:0; padding:0; }
+.nav-links a { font-size:13px; color:var(--muted); transition:color .2s; }
+.nav-links a:hover,.nav-links a[aria-current='location'] { color:var(--text); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:46px; padding:11px 20px; border-radius:9px; font-size:13px; font-weight:600; border:1px solid transparent; transition:background .2s,transform .2s,border-color .2s; }
+.btn:hover { transform:translateY(-2px); }
+.btn-primary { background:var(--text); color:var(--bg); }
+.btn-primary:hover { background:#dbe4ff; }
+.btn-secondary { border-color:#3a3a3a; background:#ffffff05; color:var(--text); }
+.btn-secondary:hover { border-color:var(--accent); }
+.nav-contact { min-height:40px; padding:8px 18px; border-radius:30px; }
+/* ===== Accueil ===== */
+.hero { position:relative; isolation:isolate; overflow:hidden; padding:108px 0 0; }
+.hero::before { content:''; position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse at 82% 25%,#3154ae24,transparent 58%); pointer-events:none; }
+.hero-layout { display:grid; grid-template-columns:1.55fr .75fr; gap:48px; align-items:center; }
+.status { display:inline-flex; align-items:center; gap:9px; color:#c7c7cd; border:1px solid var(--border); background:#171717; padding:7px 12px; border-radius:30px; font-size:11px; margin-bottom:26px; }
+.status-dot { width:7px; height:7px; border-radius:50%; background:#7ce6a0; box-shadow:0 0 10px #7ce6a055; }
+.hero h1 { font:400 italic clamp(48px,7vw,86px)/.99 var(--serif); letter-spacing:-.05em; margin-bottom:24px; }
+.hero-role { font-size:clamp(19px,2.4vw,25px); font-weight:500; color:var(--accent); margin-bottom:15px; letter-spacing:-.025em; }
+.hero-sub { color:var(--muted); font-size:16px; max-width:550px; }
+.actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+.hero-art { position:relative; display:grid; place-items:center; aspect-ratio:1; border:1px solid #293144; border-radius:24px; overflow:hidden; background:radial-gradient(circle at 50% 45%,#202e4c,#111318 64%); }
+.hero-art::before { content:''; position:absolute; inset:0; background-image:linear-gradient(#a0baff0b 1px, transparent 1px),linear-gradient(90deg,#a0baff0b 1px,transparent 1px); background-size:28px 28px; mask-image:radial-gradient(ellipse,#000,transparent 78%); }
+.orbit { position:absolute; width:70%; aspect-ratio:1; border:1px solid #83a2ff35; border-radius:50%; }
+.orbit:nth-child(2) { width:48%; border-style:dashed; transform:rotate(25deg); }
+.orbit:nth-child(3) { width:86%; opacity:.45; }
+.hero-monogram { position:relative; font:italic 400 clamp(50px,8vw,95px) var(--serif); letter-spacing:-.13em; color:#e7edff; transform:translateX(-5%); text-shadow:0 0 50px #638bff66; }
+.art-label { position:absolute; bottom:17px; left:20px; right:20px; display:flex; justify-content:space-between; color:#aab8d5; font:10px/1.5 monospace; letter-spacing:.08em; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); margin-top:65px; padding:28px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.stat { padding:0 28px; border-left:1px solid var(--border); }
+.stat:first-child { padding-left:0; border-left:0; }
+.stat strong { display:block; font:400 38px/1.2 var(--serif); letter-spacing:-.04em; }
+.stat > span { color:var(--muted); font-size:13px; }
+.stat strong .accent { color:var(--accent); }
+/* ===== Projets ===== */
+.project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.project-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; transition:border-color .25s,transform .25s,box-shadow .25s; }
+.project-card:hover { border-color:#53658f; transform:translateY(-4px); box-shadow:0 15px 40px #0005; }
+.project-featured { grid-column:1/-1; display:grid; grid-template-columns:1.15fr 1fr; }
+.project-body { display:flex; flex-direction:column; align-items:flex-start; padding:26px; flex:1; }
+.project-featured .project-body { justify-content:center; padding:34px; }
+.project-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; width:100%; font-size:11px; color:var(--muted); margin-bottom:14px; }
+.project-meta span:first-child { color:var(--accent); }
+.project-title { font-size:21px; font-weight:600; line-height:1.3; letter-spacing:-.035em; margin-bottom:12px; }
+.project-featured .project-title { font-size:28px; }
+.project-desc { color:var(--muted); font-size:14px; margin-bottom:18px; }
+.tech-list { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 20px; }
+.tech { display:inline-flex; padding:4px 10px; border:1px solid #303030; border-radius:6px; background:#1b1b1b; color:#c7c7cc; font-size:11px; line-height:1.6; }
+.project-link { margin-top:auto; display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; color:var(--text); padding-top:10px; }
+.project-link:hover { color:var(--accent); }
+.project-visual { position:relative; display:grid; place-items:center; overflow:hidden; min-height:210px; padding:34px; background:radial-gradient(ellipse at 60% 15%,#33466d,#171d29 75%); border-bottom:1px solid var(--border); }
+.project-featured .project-visual { border-bottom:0; border-right:1px solid var(--border); min-height:320px; }
+.project-visual.victor { background:radial-gradient(ellipse at 60% 10%,#554638,#25211f 80%); }
+.project-visual.services { background:radial-gradient(ellipse at 60% 10%,#2c5048,#192723 80%); }
+.project-visual::before { content:''; position:absolute; inset:0; background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px); background-size:28px 28px; }
+.visual-inner { position:relative; z-index:1; width:100%; max-width:380px; }
+.visual-number { position:absolute; left:18px; top:14px; color:#c5c7d2; font:11px monospace; }
+.visual-note { position:absolute; right:14px; bottom:10px; color:#c5c7d2; font-size:10px; }
+.preview-img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:10px; position:relative; }
+.other-title { margin:42px 0 18px; color:var(--muted); font-size:13px; font-weight:500; letter-spacing:.09em; text-transform:uppercase; }
+.small-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:10px; background:#212735; color:var(--accent); font:600 16px monospace; margin-bottom:22px; border:1px solid #303b50; }
+/* ===== Compétences ===== */
+#skills,#contact { border-top:1px solid var(--border); }
+.skills-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.skill-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px; }
+.skill-card h3 { font-size:14px; font-weight:500; color:var(--muted); margin-bottom:18px; }
+.skill-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.skill { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; background:#191919; border:1px solid #292929; border-radius:10px; min-height:96px; padding:12px 6px; font-size:12px; transition:transform .2s,border-color .2s; }
+.skill:hover { transform:translateY(-3px); border-color:#53658f; }
+.skill-icon { width:32px; height:32px; display:grid; place-items:center; font:700 14px monospace; color:var(--icon,#d4d4d8); border:1px solid currentColor; border-radius:7px; }
+/* ===== Parcours ===== */
+.about-layout { display:grid; grid-template-columns:.75fr 1.35fr; gap:48px; align-items:start; }
+.bio-block { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; }
+.bio-block h3 { font:400 26px var(--serif); margin-bottom:16px; }
+.bio-text { color:var(--muted); font-size:14px; line-height:1.85; }
+.timeline { border-left:1px solid #343943; padding-left:28px; margin-left:6px; }
+.parcours-step { position:relative; padding:0 0 30px; }
+.parcours-step:not(:last-child) { margin-bottom:26px; border-bottom:1px solid var(--border); }
+.parcours-step::before { content:''; position:absolute; left:-34px; top:7px; width:11px; height:11px; border-radius:50%; border:2px solid var(--bg); background:var(--accent); box-shadow:0 0 0 1px #52648a; }
+.step-year { font-size:11px; color:var(--accent); letter-spacing:.08em; text-transform:uppercase; }
+.step-label { font-size:12px; color:var(--muted); margin:7px 0 3px; }
+.step-title { font-size:18px; font-weight:600; letter-spacing:-.025em; margin-bottom:9px; }
+.step-desc { color:var(--muted); font-size:14px; }
+.step-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.step-tags .tech { font-size:10px; }
+/* ===== Contact ===== */
+.contact-panel { position:relative; overflow:hidden; text-align:center; border:1px solid #30333b; background:radial-gradient(ellipse at 50% 0%,#1d2945,#141414 65%); border-radius:24px; padding:64px 24px; }
+.contact-panel h2 { margin:12px 0 18px; }
+.contact-panel p:not(.eyebrow) { color:var(--muted); }
+.contact-panel .actions { justify-content:center; }
+.socials { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-top:28px; }
+.socials a { color:var(--muted); font-size:13px; }
+.socials a:hover { color:var(--accent); }
+footer { padding:25px 0 40px; border-top:1px solid var(--border); }
+.footer-inner { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:12px; }
+.footer-inner a:hover { color:var(--text); }
+/* ===== Animation progressive : le contenu reste visible sans JS ===== */
+.reveal { opacity:1; transform:none; }
+.motion .reveal { opacity:0; transform:translateY(16px); transition:opacity .55s ease,transform .55s ease; }
+.motion .reveal.visible { opacity:1; transform:none; }
+@media (max-width:850px) {
+  .container { width:calc(100% - 40px); }
+  .hero { padding-top:76px; }
+  .hero-layout { grid-template-columns:1fr .55fr; gap:24px; }
+  .nav-links { gap:16px; }
+  .project-featured { grid-template-columns:1fr; }
+  .project-featured .project-visual { border-right:0; border-bottom:1px solid var(--border); }
+  .skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .about-layout { grid-template-columns:1fr; gap:36px; }
+}
+@media (max-width:600px) {
+  html { scroll-padding-top:100px; }
+  .container { width:calc(100% - 32px); }
+  section { padding:60px 0; }
+  .nav-wrap { top:8px; padding-top:8px; }
+  .nav { flex-wrap:wrap; gap:8px 12px; padding:10px 15px; border-radius:20px; }
+  .nav-links { order:3; width:100%; justify-content:space-between; gap:8px; border-top:1px solid var(--border); padding-top:8px; }
+  .nav-links a { font-size:12px; }
+  .nav-contact { min-height:32px; padding:5px 12px; }
+  .hero { padding-top:58px; }
+  .hero-layout { grid-template-columns:1fr; }
+  .hero h1 { font-size:clamp(42px,11vw,65px); }
+  .hero-art { display:none; }
+  .hero-sub { font-size:14px; }
+  .stats { margin-top:40px; padding:20px 0; }
+  .stat { padding:0 10px; }
+  .stat strong { font-size:30px; }
+  .stat > span { font-size:11px; line-height:1.4; display:block; }
+  .section-head { flex-direction:column; align-items:start; gap:12px; margin-bottom:25px; }
+  .project-grid,.skills-grid { grid-template-columns:1fr; }
+  .project-body,.project-featured .project-body { padding:22px; }
+  .project-featured .project-visual { min-height:220px; }
+  .project-visual { padding:24px; }
+  .skill-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .contact-panel { padding:45px 18px; }
+  .timeline { padding-left:22px; }
+  .parcours-step::before { left:-28px; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } .motion .reveal { opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="nav-wrap"><nav class="container nav" aria-label="Navigation principale">
+    <a class="logo" href="#hero" aria-label="Accueil">MFYR<span>.</span></a>
+    <ul class="nav-links"><li><a href="#projects">Projets</a></li><li><a href="#skills">Compétences</a></li><li><a href="#presentation">Parcours</a></li></ul>
+    <a class="btn btn-primary nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+  </nav></header>
+  <main id="main">
+    <!-- ACCUEIL -->
+    <section class="hero" id="hero" aria-labelledby="hero-title"><div class="container">
+      <div class="hero-layout">
+        <div>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span> Étudiant en BTS SIO — option SLAM</p>
+          <h1 id="hero-title">Maxime<br>Font-Y-Radua<span class="accent">.</span></h1>
+          <p class="hero-role">Développeur web &amp; logiciel</p>
+          <p class="hero-sub">Étudiant passionné par le développement, je conçois des applications web et des solutions informatiques pour répondre à des besoins concrets.</p>
+          <div class="actions"><a class="btn btn-primary" href="#projects">Découvrir mes projets <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="https://github.com/MaximeGReen" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><span class="hero-monogram">MF<span class="accent">.</span></span><div class="art-label"><span>PORTFOLIO / DEV</span><span>2025 — 2026</span></div></div>
+      </div>
+      <div class="stats"><div class="stat"><strong>05<span class="accent">.</span></strong><span>Stages en entreprise</span></div><div class="stat"><strong>03<span class="accent">.</span></strong><span>Projets web réalisés</span></div><div class="stat"><strong>02<span class="accent">.</span></strong><span>Sites vitrines</span></div></div>
+    </div></section>
+    <!-- PROJETS -->
+    <section id="projects" aria-labelledby="projects-title"><div class="container">
+      <div class="section-head reveal"><div><p class="eyebrow">01 / Réalisations</p><h2 id="projects-title">Projets <em>sélectionnés.</em></h2></div><p class="section-desc">Des réalisations professionnelles et scolaires, de la conception au développement.</p></div>
+      <div class="project-grid"><article class="project-card project-featured reveal"><div class="project-visual ao">
+  <!-- Pour ajouter une vraie capture : remplacer visual-inner et visual-note par <img class="preview-img" src="images/projet-1.webp" alt="Capture du projet"> -->
+  <span class="visual-number">01 / WEB</span><div class="visual-inner"><svg viewBox="0 0 360 224" aria-hidden="true"><rect x="12" y="12" width="336" height="200" rx="12" fill="#10151f" stroke="#647ca0"/><path d="M12 38H348" stroke="#394860"/><g fill="#7890b5"><circle cx="25" cy="25" r="3"/><circle cx="36" cy="25" r="3"/><circle cx="47" cy="25" r="3"/></g><rect x="23" y="48" width="76" height="152" rx="6" fill="#1c2738"/><g fill="#526784"><rect x="34" y="64" width="48" height="5" rx="2"/><rect x="34" y="82" width="38" height="5" rx="2"/><rect x="34" y="100" width="42" height="5" rx="2"/></g><text x="115" y="65" fill="#e4ecff" font-size="14" font-family="system-ui">MATTEA AO</text><g fill="#263851" stroke="#48648e"><rect x="114" y="80" width="67" height="42" rx="5"/><rect x="189" y="80" width="67" height="42" rx="5"/><rect x="264" y="80" width="68" height="42" rx="5"/></g><g stroke="#8caaff" stroke-width="3" fill="none"><path d="M125 110l12-10 10 5 18-14"/><path d="M200 110v-13m10 13V90m10 20v-9m10 9V85"/><path d="M274 103h16l8-10 8 10h14"/></g><rect x="114" y="133" width="218" height="67" rx="6" fill="#1c2738"/><g stroke="#526784" stroke-width="4" stroke-linecap="round"><path d="M126 148h92M126 165h71M126 182h105"/></g><g fill="#83a2ff"><rect x="285" y="145" width="34" height="6" rx="3"/><rect x="285" y="162" width="24" height="6" rx="3"/><rect x="285" y="179" width="30" height="6" rx="3"/></g></svg></div><span class="visual-note">Illustration conceptuelle</span></div><div class="project-body">
+      <div class="project-meta"><span>Stage — Mattea Services</span><span>2025 – 2026</span></div>
+      <h3 class="project-title">MATTEA AO — Gestion des appels d&#x27;offres</h3>
+      <p class="project-desc">Application web conçue et développée seul, de A à Z, pour centraliser la veille et le suivi des appels d&#x27;offres de prestations de ménage : authentification des utilisateurs et tableau de bord de suivi des dossiers.</p>
+      <div class="tech-list"><span class="tech">React</span><span class="tech">Next.js</span><span class="tech">Déploiement</span></div><a class="project-link" href="https://mattea-ao.vercel.app" target="_blank" rel="noopener noreferrer">Voir l&#x27;application ↗</a>
+    </div></article>
+<article class="project-card  reveal"><div class="project-visual victor">
+  <!-- Pour ajouter une vraie capture : remplacer visual-inner et visual-note par <img class="preview-img" src="images/projet-2.webp" alt="Capture du projet"> -->
+  <span class="visual-number">02 / WEB</span><div class="visual-inner"><svg viewBox="0 0 360 180" aria-hidden="true"><rect x="12" y="12" width="336" height="156" rx="9" fill="#e7dfd0"/><path d="M12 38H348" stroke="#b6a58d"/><text x="28" y="29" fill="#4c4033" font-family="Georgia" font-size="12">LE VICTOR HUGO</text><rect x="25" y="50" width="310" height="104" rx="4" fill="#d3c3a9"/><path d="M185 50v104M232 50v104M279 50v104M185 101h150" stroke="#8a7863" stroke-width="3"/><path d="M190 140h130M210 130h85l-10 10h-65Z" fill="#7f6d58"/><text x="40" y="84" fill="#3e342b" font-family="Georgia" font-size="23">Le Victor</text><text x="40" y="110" fill="#3e342b" font-family="Georgia" font-size="23">Hugo.</text><rect x="41" y="125" width="66" height="8" rx="4" fill="#8a7863"/></svg></div><span class="visual-note">Illustration conceptuelle</span></div><div class="project-body">
+      <div class="project-meta"><span>Stage — Mattea Services</span><span>2025 – 2026</span></div>
+      <h3 class="project-title">Le Victor Hugo — Site vitrine</h3>
+      <p class="project-desc">Conception et développement complet d&#x27;un site vitrine pour un espace de bureaux à louer à Levallois-Perret : présentation des espaces, galerie photo et formulaire de réservation en ligne.</p>
+      <div class="tech-list"><span class="tech">HTML</span><span class="tech">CSS</span><span class="tech">JavaScript</span></div><a class="project-link" href="https://levictorhugo.fr" target="_blank" rel="noopener noreferrer">Voir le site ↗</a>
+    </div></article>
+<article class="project-card  reveal"><div class="project-visual services">
+  <!-- Pour ajouter une vraie capture : remplacer visual-inner et visual-note par <img class="preview-img" src="images/projet-3.webp" alt="Capture du projet"> -->
+  <span class="visual-number">03 / WEB</span><div class="visual-inner"><svg viewBox="0 0 360 180" aria-hidden="true"><rect x="12" y="12" width="336" height="156" rx="9" fill="#e2ebe5"/><path d="M12 38H348" stroke="#a4b9ad"/><text x="26" y="29" fill="#275549" font-family="system-ui" font-weight="700" font-size="12">MATTEA SERVICES</text><rect x="25" y="50" width="310" height="104" rx="5" fill="#2a5147"/><circle cx="272" cy="102" r="42" fill="#4a7969"/><circle cx="272" cy="102" r="26" fill="none" stroke="#a9d1b9" stroke-width="2"/><path d="M263 91l18 22m0-22l-18 22" stroke="#d7eadc" stroke-width="2"/><text x="40" y="86" fill="#e2ebe5" font-size="18" font-family="Georgia">Mattea</text><text x="40" y="108" fill="#e2ebe5" font-size="18" font-family="Georgia">Services.</text><rect x="40" y="125" width="78" height="8" rx="4" fill="#a9d1b9"/></svg></div><span class="visual-note">Illustration conceptuelle</span></div><div class="project-body">
+      <div class="project-meta"><span>Stage — Mattea Services</span><span>2025 – 2026</span></div>
+      <h3 class="project-title">Mattea Services — Site vitrine</h3>
+      <p class="project-desc">Site vitrine de l&#x27;entreprise, avec présentation des offres et un simulateur interactif permettant aux prospects d&#x27;estimer leur gain fiscal sur leur contribution DOETH.</p>
+      <div class="tech-list"><span class="tech">HTML</span><span class="tech">CSS</span><span class="tech">JavaScript</span></div><a class="project-link" href="https://mattea-services.vercel.app" target="_blank" rel="noopener noreferrer">Voir le site ↗</a>
+    </div></article></div>
+      <h3 class="other-title reveal">Autres réalisations &amp; veille technologique</h3>
+      <div class="project-grid"><article class="project-card  reveal"><div class="project-body"><span class="small-icon" aria-hidden="true">IA</span>
+      <div class="project-meta"><span>Stage — Mattea Services</span><span>2025 – 2026</span></div>
+      <h3 class="project-title">Veille sur les assistants IA</h3>
+      <p class="project-desc">Recherche et étude d&#x27;assistants IA pour le développement — Claude AI et Claude Code — avec suivi structuré des observations et comptes rendus réguliers.</p>
+      <div class="tech-list"><span class="tech">Claude AI</span><span class="tech">Claude Code</span></div>
+    </div></article>
+<article class="project-card  reveal"><div class="project-body"><span class="small-icon" aria-hidden="true">JAVA</span>
+      <div class="project-meta"><span>Projet scolaire — BTS SIO SLAM</span><span>2025 – 2026</span></div>
+      <h3 class="project-title">Mini-jeu d&#x27;investissement en Java</h3>
+      <p class="project-desc">Jeu réalisé en cours autour de la mécanique d&#x27;investissement : miser de l&#x27;argent, le récupérer avec un gain si le pari réussit, tout perdre s&#x27;il échoue, ou patienter pour recevoir de l&#x27;argent quand la caisse est vide. Construit autour de plusieurs objets (joueur, investissement) avec encapsulation des données.</p>
+      <div class="tech-list"><span class="tech">Java</span><span class="tech">POO</span><span class="tech">Encapsulation</span></div>
+    </div></article>
+<article class="project-card  reveal"><div class="project-body"><span class="small-icon" aria-hidden="true">AI</span>
+      <div class="project-meta"><span>Informatique Caisse des dépôts</span><span>2024 – 2025</span></div>
+      <h3 class="project-title">Veille sur GitHub Copilot</h3>
+      <p class="project-desc">Recherche et étude de l&#x27;IA GitHub Copilot, avec suivi et organisation des observations via Excel.</p>
+      <div class="tech-list"><span class="tech">GitHub Copilot</span><span class="tech">Excel</span></div>
+    </div></article>
+<article class="project-card  reveal"><div class="project-body"><span class="small-icon" aria-hidden="true">SQL</span>
+      <div class="project-meta"><span>Informatique Caisse des dépôts</span><span>2023 – 2024</span></div>
+      <h3 class="project-title">Script d&#x27;automatisation &amp; Base de données</h3>
+      <p class="project-desc">Développement d&#x27;un script Python et KSH automatisant la création et le remplissage d&#x27;une table en base de données. Intégration de mini-jeux interactifs — Puissance 4 et jeu de rapidité — accessibles depuis la BDD.</p>
+      <div class="tech-list"><span class="tech">Python</span><span class="tech">KSH</span><span class="tech">SQL</span><span class="tech">Automatisation</span></div>
+    </div></article></div>
+    </div></section>
+    <!-- COMPÉTENCES -->
+    <section id="skills" aria-labelledby="skills-title"><div class="container">
+      <div class="section-head reveal"><div><p class="eyebrow">02 / Technologies</p><h2 id="skills-title">Ma stack <em>technique.</em></h2></div><p class="section-desc">Les langages, frameworks et outils étudiés ou utilisés durant ma formation et mes stages.</p></div>
+      <div class="skills-grid"><article class="skill-card reveal"><h3>Développement web</h3><div class="skill-list"><div class="skill"><span class="skill-icon" style="--icon:#f18b65" aria-hidden="true">HTML</span><span>HTML5</span></div><div class="skill"><span class="skill-icon" style="--icon:#85aaff" aria-hidden="true">CSS</span><span>CSS3</span></div><div class="skill"><span class="skill-icon" style="--icon:#f7df1e" aria-hidden="true">JS</span><span>JavaScript</span></div><div class="skill"><span class="skill-icon" style="--icon:#80d7ed" aria-hidden="true">⚛</span><span>React</span></div><div class="skill"><span class="skill-icon" style="--icon:#eeeeee" aria-hidden="true">N</span><span>Next.js</span></div></div></article>
+<article class="skill-card reveal"><h3>Programmation &amp; données</h3><div class="skill-list"><div class="skill"><span class="skill-icon" style="--icon:#9fc8ef" aria-hidden="true">Py</span><span>Python</span></div><div class="skill"><span class="skill-icon" style="--icon:#eea38c" aria-hidden="true">Java</span><span>Java</span></div><div class="skill"><span class="skill-icon" style="--icon:#b9acff" aria-hidden="true">SQL</span><span>SQL</span></div><div class="skill"><span class="skill-icon" style="--icon:#a0d8b8" aria-hidden="true">&gt;_</span><span>KSH</span></div></div></article>
+<article class="skill-card reveal"><h3>Outils &amp; méthodes</h3><div class="skill-list"><div class="skill"><span class="skill-icon" style="--icon:#eeeeee" aria-hidden="true">GH</span><span>GitHub</span></div><div class="skill"><span class="skill-icon" style="--icon:#e7ac8e" aria-hidden="true">AI</span><span>Claude AI</span></div><div class="skill"><span class="skill-icon" style="--icon:#e7ac8e" aria-hidden="true">CC</span><span>Claude Code</span></div><div class="skill"><span class="skill-icon" style="--icon:#c5c5ce" aria-hidden="true">CP</span><span>GitHub Copilot</span></div><div class="skill"><span class="skill-icon" style="--icon:#85d3a0" aria-hidden="true">X</span><span>Excel</span></div></div></article></div>
+    </div></section>
+    <!-- PARCOURS -->
+    <section id="presentation" aria-labelledby="about-title"><div class="container">
+      <div class="section-head reveal"><div><p class="eyebrow">03 / À propos</p><h2 id="about-title">Mon <em>parcours.</em></h2></div><p class="section-desc">Mes formations et mes expériences en entreprise.</p></div>
+      <div class="about-layout"><aside class="bio-block reveal"><h3>Un peu de moi.</h3><p class="bio-text">Étudiant passionné par le développement, je suis actuellement en BTS SIO option SLAM au lycée Le Rebours après avoir obtenu mon Bac Pro Systèmes Numériques. Au fil de ma formation, j&#x27;ai étudié plusieurs langages — Python, Java, CSS et SQL — et accumulé cinq stages en entreprise : quatre à la Caisse des dépôts, centrés sur l&#x27;automatisation et la cybersécurité, et un chez Mattea Services, où j&#x27;ai conçu et développé seul deux sites vitrines et une application web, tout en menant une veille sur les assistants IA pour le développement.</p></aside><div class="timeline"><article class="parcours-step reveal"><p class="step-year">2025 →</p><p class="step-label">Formation actuelle</p><h3 class="step-title">BTS SIO — option SLAM</h3><p class="step-desc">Le BTS SIO (Services Informatiques aux Organisations) option SLAM (Solutions Logicielles et Applications Métiers) forme aux métiers du développement applicatif. Au programme : conception d&#x27;applications, bases de données, développement web &amp; mobile, gestion de projets informatiques.</p><div class="step-tags"><span class="tech">Python</span><span class="tech">Java</span><span class="tech">SQL</span><span class="tech">CSS</span><span class="tech">Développement web</span></div></article>
+<article class="parcours-step reveal"><p class="step-year">2025 – 2026</p><p class="step-label">Stage — Mattea Services</p><h3 class="step-title">Stage en développement web</h3><p class="step-desc">Conception, développement et déploiement en totale autonomie de deux sites vitrines actuellement en ligne et d&#x27;une application web de gestion des appels d&#x27;offres pour des prestations de ménage, ainsi qu&#x27;une veille sur des assistants IA pour le développement (Claude AI, Claude Code).</p><div class="step-tags"><span class="tech">HTML / CSS / JS</span><span class="tech">React</span><span class="tech">Next.js</span><span class="tech">Claude AI</span><span class="tech">Claude Code</span></div></article>
+<article class="parcours-step reveal"><p class="step-year">2024 – 2025</p><p class="step-label">Stage — Caisse des dépôts</p><h3 class="step-title">Stage en Informatique</h3><p class="step-desc">Recherche et étude de l&#x27;IA GitHub Copilot, suivi et organisation via Excel, sensibilisation à la cybersécurité et rédaction de comptes rendus de réunions.</p><div class="step-tags"><span class="tech">GitHub Copilot</span><span class="tech">Excel</span><span class="tech">Cybersécurité</span></div></article>
+<article class="parcours-step reveal"><p class="step-year">2022 – 2025</p><p class="step-label">Diplôme</p><h3 class="step-title">Bac Pro Systèmes Numériques</h3><p class="step-desc">Formation technique axée sur les systèmes informatiques et réseaux. Première approche de la programmation, des infrastructures numériques et des environnements professionnels IT.</p><div class="step-tags"><span class="tech">Lycée Louis Armand</span></div></article>
+<article class="parcours-step reveal"><p class="step-year">2023 – 2024</p><p class="step-label">Stage — Informatique Caisse des dépôts</p><h3 class="step-title">Stage en Développement</h3><p class="step-desc">Développement d&#x27;un script d&#x27;automatisation en KSH et Python, amélioration continue du script, recherche et étude des langages utilisés.</p><div class="step-tags"><span class="tech">Python</span><span class="tech">KSH</span><span class="tech">SQL</span><span class="tech">Automatisation</span></div></article>
+<article class="parcours-step reveal"><p class="step-year">2021 – 2022</p><p class="step-label">Stage — Caisse des dépôts DSI RH</p><h3 class="step-title">Stage Informatique</h3><p class="step-desc">Rédaction de comptes rendus de réunions, étude sur le langage Java, découverte des processus de gestion du temps et de la paie.</p><div class="step-tags"><span class="tech">Java</span><span class="tech">Gestion RH</span></div></article>
+<article class="parcours-step reveal"><p class="step-year">2020 – 2021</p><p class="step-label">Stage — Caisse des dépôts</p><h3 class="step-title">Observation des métiers</h3><p class="step-desc">Découverte des processus de gestion du temps et de la paie, initiation à la gestion administrative et au suivi des données sociales.</p><div class="step-tags"><span class="tech">Comptabilité RH</span><span class="tech">Données sociales</span></div></article></div></div>
+    </div></section>
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title"><div class="container"><div class="contact-panel reveal">
+      <p class="eyebrow">04 / Contact</p><h2 id="contact-title">Travaillons <em>ensemble.</em></h2><p>Une opportunité, un projet ou simplement envie d'échanger ?</p>
+      <div class="actions"><a class="btn btn-primary" href="mailto:maxime.fontyradua12@gmail.com">Me contacter <span aria-hidden="true">↗</span></a></div>
+      <div class="socials"><a href="https://github.com/MaximeGReen" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/maxime-font-y-radua-989789324/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><!-- Ajouter ici un lien CV uniquement lorsque le PDF est disponible. --></div>
+    </div></div></section>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2025 – 2026 Maxime Font-Y-Radua</span><a href="#hero">Retour en haut ↑</a></div></footer>
+  <script>
+    // Animations légères, désactivées si l'utilisateur préfère moins de mouvement.
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.06 });
+      document.documentElement.classList.add('motion');
+      document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    }
+    // Indiquer la section consultée dans la navigation.
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    function updateNavigation() {
+      let active = null;
+      for (const link of navLinks) {
+        const section = document.querySelector(link.hash);
+        if (section.getBoundingClientRect().top <= 155) active = link;
+      }
+      if (document.querySelector('#contact').getBoundingClientRect().top <= 155) active = null;
+      navLinks.forEach(link => link === active ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
+    }
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    window.addEventListener('resize', updateNavigation);
+    updateNavigation();
+  </script>
+</body>
+</html>
